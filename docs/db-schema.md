@@ -393,6 +393,8 @@ Purpose (migration 0027, Decision 0047): how the form marked each member of the 
 
 RLS: public insert, staff-only select.
 
+`partners` gains (migration 0028, Decision 0050): `archived_at timestamptz` and `archived_reason text`. An archived partner keeps every link (hub, church, phones, matched giving, messages) but is not counted or listed as a registered partner anywhere; re-uploading or re-adding them clears both.
+
 `partners` gains (migration 0027): `removed_at timestamptz` and `removed_via_submission uuid references cash_submissions` (set null on delete). Set when a form marks the member Remove: they drop off the church's list on the form; the hub can restore them. Nobody is deleted.
 
 ### `cash_submission_deposits`

@@ -353,7 +353,33 @@ export async function updatePartners(updates: PartnerUpdate[]): Promise<void> {
       {
         method: "PATCH",
         headers: { Prefer: "return=minimal" },
-        body: JSON.stringify(update.fields),
+        // Uploading someone again registers them again (Decision 0050).
+        body: JSON.stringify({
+          ...update.fields,
+          archived_at: null,
+          archived_reason: null,
+        }),
+      },
+    );
+  }
+}
+
+/**
+ * Register again, unchanged, this hub's archived partners that a Monthly Summary
+ * Form re-added (Decision 0050). The public form never edits a partner, so only
+ * the archive flag is cleared.
+ */
+export async function unarchiveHubPartners(
+  hubId: string,
+  partnerIds: string[],
+): Promise<void> {
+  for (const list of inListChunks(partnerIds)) {
+    await rest<void>(
+      `partners?hub_id=eq.${encodeURIComponent(hubId)}&id=in.(${list})&archived_at=not.is.null`,
+      {
+        method: "PATCH",
+        headers: { Prefer: "return=minimal" },
+        body: JSON.stringify({ archived_at: null, archived_reason: null }),
       },
     );
   }
@@ -413,6 +439,8 @@ export type HubPartnerRow = {
   created_at: string;
   /** Set when a Monthly Summary Form marked them Remove (Decision 0047). */
   removed_at: string | null;
+  /** Set when the registration was archived (Decision 0050). */
+  archived_at: string | null;
   /** Present only when the hub's region collects pledges (Decision 0030). */
   pledged_amount_minor?: number | null;
 };
@@ -431,7 +459,7 @@ export async function getHubPartners(
   for (let offset = 0; ; offset += page) {
     const rows = await rest<HubPartnerRow[]>(
       `partners?hub_id=eq.${encodeURIComponent(hubId)}` +
-        `&select=id,full_name,momo_phone_number,whatsapp_number,church,created_at,removed_at` +
+        `&select=id,full_name,momo_phone_number,whatsapp_number,church,created_at,removed_at,archived_at` +
         (withPledge ? ",pledged_amount_minor" : "") +
         `&order=created_at.desc,id.asc&limit=${page}&offset=${offset}`,
     );
@@ -555,7 +583,8 @@ export async function getHubSummary(hubId: string): Promise<HubSummary | null> {
 
   const [churchCount, partnerCount] = await Promise.all([
     count(`hub_churches?hub_id=eq.${id}&select=id`),
-    count(`partners?hub_id=eq.${id}&select=id`),
+    // Registered partners only: archived ones (Decision 0050) are not counted.
+    count(`partners?hub_id=eq.${id}&archived_at=is.null&select=id`),
   ]);
   return {
     hubNumber: hub.hub_number,

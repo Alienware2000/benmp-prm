@@ -31,6 +31,8 @@ export type NewMembersCheck =
       add: ValidatedRow[];
       /** Rows naming someone the hub already has (left untouched). */
       alreadyListed: number;
+      /** Partner ids of the people the hub already has (archived ones get registered again). */
+      relist: string[];
       hubCountry: string;
     }
   | { ok: false; error: string; rows: { index: number; issues: RowIssue[] }[] };
@@ -118,6 +120,8 @@ export async function checkNewMembers(
     ok: true,
     add: validated.filter((v) => !v.updatesPartnerId),
     alreadyListed: validated.filter((v) => v.updatesPartnerId).length,
+    // People the hub already has; any archived ones are registered again (Decision 0050).
+    relist: validated.flatMap((v) => (v.updatesPartnerId ? [v.updatesPartnerId] : [])),
     hubCountry,
   };
 }

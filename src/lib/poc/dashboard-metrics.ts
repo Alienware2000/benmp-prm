@@ -263,7 +263,7 @@ async function fetchAllPartners(): Promise<DashboardPartnerRow[]> {
   if (!SUPABASE_URL || !KEY) return [];
   return pageAll(async (offset, limit) => {
     const res = await fetch(
-      `${SUPABASE_URL}/rest/v1/partners?select=id,country,last_contribution_date,momo_phone_number,whatsapp_number&order=id.asc&limit=${limit}&offset=${offset}`,
+      `${SUPABASE_URL}/rest/v1/partners?select=id,country,last_contribution_date,momo_phone_number,whatsapp_number&archived_at=is.null&order=id.asc&limit=${limit}&offset=${offset}`,
       { headers: restHeaders(), cache: "no-store" },
     );
     return res.ok ? ((await res.json()) as DashboardPartnerRow[]) : [];

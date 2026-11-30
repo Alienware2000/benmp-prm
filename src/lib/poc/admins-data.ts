@@ -36,7 +36,7 @@ async function fetchAll<T>(path: string): Promise<T[]> {
 const loadPartnersForCounts = memoWithTtl(
   () =>
     fetchAll<AdminsInput["partners"][number]>(
-      "partners?select=id,hub_id,church_id,country&order=id.asc",
+      "partners?select=id,hub_id,church_id,country&archived_at=is.null&order=id.asc",
     ),
   5 * 60_000,
 );

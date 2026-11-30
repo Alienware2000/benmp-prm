@@ -34,7 +34,7 @@ export async function GET() {
   try {
     const [partners, churches, hubs, regions] = await Promise.all([
       fetchAll<PartnerForCount>(
-        "partners?select=id,hub_id,church_id,country,status"
+        "partners?select=id,hub_id,church_id,country,status&archived_at=is.null"
       ),
       fetchAll<ChurchMeta>("hub_churches?select=id,name,hub_id"),
       fetchAll<HubMeta>("hubs?select=id,name,hub_number,region_id"),

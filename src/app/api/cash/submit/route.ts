@@ -21,6 +21,7 @@ import {
   type SubmitPayload,
 } from "@/lib/cash/validation";
 import { addNewMembers, checkNewMembers, nonBlankMembers } from "@/lib/cash/new-members";
+import { unarchiveHubPartners } from "@/lib/hub/db";
 import { checkRateLimit, type RateLimitMap } from "@/lib/cash/rate-limit";
 
 export const dynamic = "force-dynamic";
@@ -182,15 +183,19 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  // New members last.
+  // New members last. Someone the hub already has is never edited from this
+  // public form; if their registration was archived it is registered again.
   let membersAdded = 0;
-  if (memberCheck?.ok && memberCheck.add.length > 0) {
+  if (memberCheck?.ok && (memberCheck.add.length > 0 || memberCheck.relist.length > 0)) {
     try {
-      await addNewMembers(memberCheck.add, {
-        hubId: body.hubId,
-        hubCountry: memberCheck.hubCountry,
-        reportingMonth,
-      });
+      if (memberCheck.add.length > 0) {
+        await addNewMembers(memberCheck.add, {
+          hubId: body.hubId,
+          hubCountry: memberCheck.hubCountry,
+          reportingMonth,
+        });
+      }
+      if (memberCheck.relist.length > 0) await unarchiveHubPartners(body.hubId, memberCheck.relist);
       membersAdded = memberCheck.add.length;
     } catch (err) {
       console.error("[cash/submit] adding new members failed", err);

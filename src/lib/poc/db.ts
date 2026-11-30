@@ -311,7 +311,8 @@ export async function loadReconciliation(
   const [partners, pays] = await Promise.all([
     fetchAll<DbRegistration>(
       fetcher,
-      "partners?select=id,full_name,whatsapp_number,momo_phone_number&order=id.asc",
+      // Registered partners only (archived ones, Decision 0050, are not).
+      "partners?select=id,full_name,whatsapp_number,momo_phone_number&archived_at=is.null&order=id.asc",
     ).then((rows) =>
       rows.map((r) => ({
         id: r.id,

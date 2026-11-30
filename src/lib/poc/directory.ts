@@ -301,7 +301,8 @@ export async function fetchAllRows<T>(
  * testable without a network round trip.
  */
 export function buildDirectoryPath(query: DirectoryQuery): string {
-  const params: string[] = [`select=${SELECT}`, "order=full_name.asc"];
+  // Registered partners only (archived ones, Decision 0050, are not listed).
+  const params: string[] = [`select=${SELECT}`, "archived_at=is.null", "order=full_name.asc"];
 
   const q = sanitizeSearch(query.q);
   if (q) params.push(`full_name=ilike.*${encodeURIComponent(q)}*`);
@@ -452,7 +453,7 @@ export async function loadAllDirectoryPartners(
   fetcher: Fetcher = supabaseRestFetcher(),
 ): Promise<DirectoryPartner[]> {
   const [rows, payments] = await Promise.all([
-    fetchAllRows<DbPartner>(fetcher, `partners?select=${SELECT}`, "id.asc"),
+    fetchAllRows<DbPartner>(fetcher, `partners?select=${SELECT}&archived_at=is.null`, "id.asc"),
     fetchAll<{ payer_phone_e164: string | null; amount_minor: number | string }>(
       fetcher,
       "payments?select=payer_phone_e164,amount_minor&status=eq.Successful",
@@ -477,7 +478,7 @@ export async function listBranchGroups(
 ): Promise<BranchGroup[]> {
   const rows = await fetchAllRows<{ church: string | null }>(
     fetcher,
-    "partners?select=church,id",
+    "partners?select=church,id&archived_at=is.null",
   );
   return groupBranches(rows.map((r) => r.church));
 }

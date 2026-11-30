@@ -84,7 +84,7 @@ export async function listChurchMembers(churchId: string): Promise<ChurchMember[
   const church = encodeURIComponent(churchId);
   const rows = await pageAll((offset, limit) =>
     rest<{ id: string; full_name: string }[]>(
-      `partners?church_id=eq.${church}&removed_at=is.null&select=id,full_name` +
+      `partners?church_id=eq.${church}&removed_at=is.null&archived_at=is.null&select=id,full_name` +
         `&order=full_name.asc,id.asc&limit=${limit}&offset=${offset}`,
     ),
   );

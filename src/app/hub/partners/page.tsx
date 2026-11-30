@@ -38,8 +38,11 @@ export default async function HubPartnersPage() {
     getHubUploads(session.hubId),
     getRegionMomoRequired(session.regionCode),
   ]);
-  const partners = everyone.filter((p) => !p.removed_at);
-  const removed = everyone.filter((p) => p.removed_at);
+  // Registered partners: not archived (Decision 0050) and not removed on a form.
+  const archivedCount = everyone.filter((p) => p.archived_at).length;
+  const live = everyone.filter((p) => !p.archived_at);
+  const partners = live.filter((p) => !p.removed_at);
+  const removed = live.filter((p) => p.removed_at);
 
   return (
     <div className="space-y-4">
@@ -51,6 +54,13 @@ export default async function HubPartnersPage() {
             ? "none yet. Use the Upload tab to add your first list."
             : `${partners.length} ${partners.length === 1 ? "person" : "people"}.`}
         </p>
+        {archivedCount > 0 && (
+          <p className="mt-1 text-xs text-muted-foreground">
+            {archivedCount.toLocaleString()} earlier{" "}
+            {archivedCount === 1 ? "registration is" : "registrations are"} archived
+            and not counted. Uploading someone again registers them again.
+          </p>
+        )}
       </div>
       {partners.length > 0 && (
         <PartnersTable

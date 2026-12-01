@@ -31,7 +31,7 @@ export async function GET(req: NextRequest) {
         "payments?select=amount_minor,payment_method,raw_row,paid_at&status=eq.Successful&order=paid_at.desc,id.asc"
       ),
       fetchAll<{ id: string; hub_id: string | null; church_id: string | null; country: string | null }>(
-        "partners?select=id,hub_id,church_id,country"
+        "partners?select=id,hub_id,church_id,country&archived_at=is.null"
       ),
       fetchAll<{ id: string; name: string; hub_id: string }>(
         "hub_churches?select=id,name,hub_id"

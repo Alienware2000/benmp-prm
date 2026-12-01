@@ -26,10 +26,14 @@ export const loadReconciliationCached = memoWithTtl(
   120_000,
 );
 
-export const getDashboardTilesCached = unstable_cache(
+/**
+ * In server memory too. In the Next.js data cache the tiles outlived a deploy: after
+ * the hub archive (Decision 0050) production kept serving the old partner total, as
+ * the stale entry never refreshed. Server memory starts empty on every deploy.
+ */
+export const getDashboardTilesCached = memoWithTtl(
   () => getDashboardTiles(),
-  ["poc-dashboard-tiles-v1"],
-  { revalidate: 120, tags: ["poc-giving"] },
+  120_000,
 );
 
 export const loadGivingLedgerCached = unstable_cache(
@@ -38,10 +42,9 @@ export const loadGivingLedgerCached = unstable_cache(
   { revalidate: 120, tags: ["poc-giving"] },
 );
 
-export const countDirectoryPartnersCached = unstable_cache(
+export const countDirectoryPartnersCached = memoWithTtl(
   () => countDirectoryPartners(),
-  ["poc-partner-count-v1"],
-  { revalidate: 300, tags: ["poc-partners"] },
+  300_000,
 );
 
 export const countLegacyGhanaContactsCached = unstable_cache(

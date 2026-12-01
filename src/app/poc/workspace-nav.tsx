@@ -5,7 +5,6 @@ import {
   HandCoins,
   LayoutDashboard,
   MessageCircleMore,
-  PhoneCall,
   Upload,
 } from "lucide-react";
 import Link from "next/link";
@@ -17,11 +16,20 @@ const TABS = [
   { href: "/poc/giving", label: "Giving", Icon: HandCoins },
   { href: "/poc/giving/upload", label: "Upload", Icon: Upload },
   { href: "/poc/messages", label: "Messages", Icon: MessageCircleMore },
-  { href: "/poc/calls", label: "Calls", Icon: PhoneCall },
 ] as const;
 
+function matches(pathname: string, href: string): boolean {
+  return href === "/poc"
+    ? pathname === href
+    : pathname === href || pathname.startsWith(`${href}/`);
+}
+
+/** Only the most specific tab lights up: /poc/giving/upload is Upload, not Giving too. */
 function isActive(pathname: string, href: string): boolean {
-  return href === "/poc" ? pathname === href : pathname.startsWith(href);
+  if (!matches(pathname, href)) return false;
+  return !TABS.some(
+    (tab) => tab.href.length > href.length && matches(pathname, tab.href),
+  );
 }
 
 export function WorkspaceNav({ mobile = false }: { mobile?: boolean }) {

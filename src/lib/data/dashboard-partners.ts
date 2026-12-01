@@ -139,7 +139,7 @@ export async function getDashboardPartners(
   if (!SUPABASE_URL || !KEY) return [];
 
   const res = await fetch(
-    `${SUPABASE_URL}/rest/v1/partners?select=${SELECT}` +
+    `${SUPABASE_URL}/rest/v1/partners?select=${SELECT}&archived_at=is.null` +
       `&order=created_at.desc,id.asc&limit=${limit}`,
     {
       headers: {
@@ -166,7 +166,7 @@ export async function getDashboardPartnerCount(): Promise<number> {
   if (!SUPABASE_URL || !KEY) return 0;
 
   const res = await fetch(
-    `${SUPABASE_URL}/rest/v1/partners?select=id&limit=1`,
+    `${SUPABASE_URL}/rest/v1/partners?select=id&archived_at=is.null&limit=1`,
     {
       method: "GET",
       headers: {

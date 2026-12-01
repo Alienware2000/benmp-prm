@@ -47,7 +47,7 @@ export async function GET(req: NextRequest) {
         country: string | null;
         momo_phone_number: string | null;
         whatsapp_number: string | null;
-      }>("partners?select=id,country,momo_phone_number,whatsapp_number"),
+      }>("partners?select=id,country,momo_phone_number,whatsapp_number&archived_at=is.null"),
     ]);
 
     const result = buildExecutiveSummary(payments, partners, month);

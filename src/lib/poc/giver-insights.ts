@@ -1,5 +1,8 @@
 import type { ReconciliationResult } from "../reconcile";
-import { CONSISTENT_MIN_GIFTS, DEFAULT_TOP_GIVERS } from "./calls";
+
+/** At least this many gifts makes a giver "consistent". */
+export const CONSISTENT_MIN_GIFTS = 2;
+export const DEFAULT_TOP_GIVERS = 20;
 
 export type GiverCategory = "top" | "consistent" | "ordinary";
 

@@ -2,7 +2,6 @@ import {
   BellRing,
   HeartHandshake,
   Megaphone,
-  PhoneCall,
 } from "lucide-react";
 import Link from "next/link";
 import { headlineAnswers, formatGhs } from "@/lib/poc/answers";
@@ -173,7 +172,7 @@ export default async function PocPage({
             </p>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
           <QuickAction
             href={withPeriod("/poc/messages", from, to, { task: "thank" })}
             label="Thank givers"
@@ -194,13 +193,6 @@ export default async function PocPage({
             detail="Choose a group and add media"
             Icon={Megaphone}
             index={2}
-          />
-          <QuickAction
-            href={withPeriod("/poc/calls", from, to)}
-            label="Call partners"
-            detail="Top and repeat givers"
-            Icon={PhoneCall}
-            index={3}
           />
         </div>
       </section>

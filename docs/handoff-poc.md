@@ -41,7 +41,7 @@ The provider story moved twice since the first draft of this document, so read t
 
 - **Partner directory and workspace**: region import for Africa, international and Italy directories; a calls tab; country shown wherever a partner table appears (Decisions 0012, 0013).
 - **Messaging workspace**: unified into one workspace that starts from the staff member's task, addresses **cohorts rather than individually picked people**, and reuses shared messaging workflows (Decisions 0011, 0014, 0015, 0016).
-- **Monthly mixed call shortlist** with per-bucket quotas, surfaced in a messages tile.
+- ~~**Monthly mixed call shortlist**~~: removed with the Calls page (Decision 0051).
 - **Giving cohorts clarified**, amount-aware messaging, a safe mass thank-you workflow, and improved acknowledgement error recovery.
 - **Media gift acknowledgements**, with the provider attachment limit enforced.
 - **Staff sign-in refresh**, and light mode enforced on every device.

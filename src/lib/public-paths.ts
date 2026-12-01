@@ -23,6 +23,9 @@ export function isPublicPath(pathname: string): boolean {
     pathname === "/api/cash/hubs" ||
     pathname === "/api/cash/churches" ||
     pathname === "/api/cash/members" ||
-    pathname === "/api/cash/submit"
+    pathname === "/api/cash/submit" ||
+    // The Cash Giving Form (Decision 0052): same dropdowns, its own submit.
+    pathname === "/cash/giving" ||
+    pathname === "/api/cash/giving"
   );
 }

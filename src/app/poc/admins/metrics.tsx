@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ClipboardList, ExternalLink } from "lucide-react";
+import { ClipboardList, ExternalLink, HandCoins } from "lucide-react";
 import {
   METRICS,
   formsInMonth,
@@ -523,6 +523,22 @@ export function AdminsSidebar({
           Monthly Summary Form
           <ExternalLink className="h-3.5 w-3.5" aria-hidden />
         </a>
+        <a
+          href="/cash/giving"
+          target="_blank"
+          rel="noopener"
+          className="flex items-center justify-center gap-1.5 rounded bg-brand px-3 py-2 text-sm font-semibold text-white hover:opacity-90"
+        >
+          Cash Giving Form
+          <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+        </a>
+        <Link
+          href="/poc/cash/giving"
+          className="flex items-center justify-center gap-1.5 rounded border border-border px-3 py-2 text-sm font-semibold text-foreground hover:border-brand"
+        >
+          <HandCoins className="h-3.5 w-3.5" aria-hidden />
+          Cash giving
+        </Link>
         <Link
           href="/poc/cash/monitoring"
           className="flex items-center justify-center gap-1.5 rounded border border-border px-3 py-2 text-sm font-semibold text-foreground hover:border-brand"

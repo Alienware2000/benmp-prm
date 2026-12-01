@@ -397,6 +397,28 @@ RLS: public insert, staff-only select.
 
 `partners` gains (migration 0027): `removed_at timestamptz` and `removed_via_submission uuid references cash_submissions` (set null on delete). Set when a form marks the member Remove: they drop off the church's list on the form; the hub can restore them. Nobody is deleted.
 
+### `cash_giving_reports`
+
+Purpose (migration 0029, Decision 0052): the **Cash Giving Form**, separate from the Monthly Summary Form. One row per submission: a church's cash total for a month in its local currency. Several rows for the same church and month add together (no unique key).
+
+- `id uuid primary key`
+- `region_id`, `hub_id`, `church_id` (references `regions`, `hubs`, `hub_churches`)
+- `reporting_month date` (first of the month)
+- `currency text` (ISO code, e.g. `GHS`)
+- `amount_minor bigint` (> 0; the amount as entered × 100, for every currency)
+- `fx_rate numeric` (units of `currency` per US dollar), `fx_date date`, `usd_cents bigint`: the dollar equivalent at the day's rate (open.er-api.com); null until a rate is fetched, and the staff page fills them in
+- `submitted_at timestamptz`
+
+### `cash_giving_names`
+
+Purpose (migration 0029): the names of the people who gave cash, per submission. Names only, no amounts or phones.
+
+- `id uuid primary key`
+- `report_id uuid references cash_giving_reports` (cascade delete)
+- `row_index int`, `giver_name text` (1–120 characters); `unique (report_id, row_index)`
+
+RLS on both: public insert, staff-only select.
+
 ### `cash_submission_deposits`
 
 Purpose: the transfers (MoMo, bank, other) that carried a submission's cash to BENMP — one row each, so the cash can be traced to the statement where it arrived (Decision 0031).
